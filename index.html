@@ -277,7 +277,7 @@ aside .film.free:not(.drag){box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .row,.sub,.list,.ev ul,aside .foot{border-top-color:transparent;background:var(--pn-a) 0 0/240px 4px repeat-x,var(--pn-b) 91px 0/370px 4px repeat-x}
 .list li,.ev li a,.empty{border-bottom-color:transparent;background:var(--pn-a) 0 100%/240px 4px repeat-x,var(--pn-b) 137px 100%/370px 4px repeat-x}
 aside{border-left-color:transparent;background:var(--pn-va) 0 0/4px 240px repeat-y,var(--pn-vb) 0 53px/4px 370px repeat-y}
-@media(max-width:820px){aside{background:none}}
+@media(max-width:820px){aside,.row{background:none}.row+.row{margin-top:72px}}
 
 /* opening: on the first load of a visit the crayon storefront sketches itself onto paper, then the site appears. A click skips it. */
 .intro{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:#e9eae1;cursor:pointer;transition:opacity .7s ease,visibility 0s linear .7s}
