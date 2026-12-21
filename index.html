@@ -122,9 +122,10 @@ aside .foot{margin-top:auto;display:flex;align-items:baseline;gap:14px;flex-wrap
 .ev .ev-label{padding:40px 0 12px}
 .ev li a{padding:13px 0}
 .ev-more{margin-top:32px}
-/* same treatment on Menu, Story and Get Involved: content inset from the rule's left end, roomier rows */
-:is(#v-events,#v-menu,#v-origins,#v-work-with-us) .sub{padding-left:24px}
-@media(max-width:820px){:is(#v-events,#v-menu,#v-origins,#v-work-with-us) .sub{padding-left:0}}
+/* same treatment on Menu, Story, Get Involved and Shop: content inset from the rule's left end, aligned with the top of the nav, roomier rows */
+:is(#v-events,#v-menu,#v-origins,#v-work-with-us,#v-shop) .sub{padding-left:24px;padding-top:61px}
+@media(max-width:820px){:is(#v-events,#v-menu,#v-origins,#v-work-with-us,#v-shop) .sub{padding-left:0;padding-top:10px}}
+#v-shop .shop-soon{max-width:420px}
 #v-menu .menu{max-width:640px}
 #v-menu .menu h2{padding:40px 0 12px}
 #v-menu .menu h2:first-child{padding-top:0}
@@ -231,22 +232,24 @@ aside .film{position:absolute;top:calc(var(--pad) + 47px);right:0;margin:0}
 aside .base{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:0}
 aside .base .guy,aside .base .guy:is([data-v=duo],[data-v=word]){align-self:stretch;margin:auto 0;padding:24px 0}
 aside .base .film{margin-bottom:16px}
-@media(max-height:740px){aside .base .film{margin-top:auto}}
 aside .base~.foot{margin-top:0}
 /* top of the column: the Sonndr wordmark in place of the plain name, level with the clock, no rule under it */
 aside .name{border-bottom:0;padding:6px 0 0;margin-bottom:36px;align-items:center}
-.name .mark{position:relative;display:block;width:116px;aspect-ratio:1200/206}
+.name .mark{position:relative;display:block;width:166px;aspect-ratio:1200/206}
 .name .mark:hover{text-decoration:none;opacity:.8}
 .name .mark .l{position:absolute;inset:0;background:var(--ink);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;transition:background-color .3s}
 .name .w-let{--m:url(assets/logo-word-letters.png)}
-.name .mark .w-cup{--m:url(assets/logo-word-cup.png);background:var(--mint)}
+.name .mark .w-cup{--m:url(assets/logo-word-cup.png);background:#d45548}
+/* on the light paper palette, teal letters; on the colour palettes, warm yellow letters; red cup on all */
+:root:not([data-theme]) .name .mark .w-let{background:#1f807f}
+:root:is([data-theme=green],[data-theme=blue],[data-theme=maroon]) .name .mark .w-let{background:#f0cf85}
 /* drawing off for now (markup kept); the film card takes its spot, centred between Radio and the foot, a bit larger */
 aside .base .guy{display:none}
 /* nav links a size up from the info lines */
 aside .nav{font-size:16px;line-height:1.25}
-aside .base .film{width:min(100%,140px);margin:auto 0 18px}
-/* film card and palette dots sit on the right edge of the column */
-aside .base .film:not(.free){align-self:flex-end}
+aside .base .film{width:min(100%,140px);margin:28px 0 18px}
+/* film card sits left-aligned under Radio; palette dots stay on the right edge */
+aside .base .film:not(.free){align-self:flex-start}
 aside .foot{justify-content:flex-end}
 @media(max-width:820px){aside .base{display:none}aside .base~.foot{margin-top:16px}}
 /* film card flat like the rest of the column */
@@ -286,6 +289,36 @@ aside{border-left-color:transparent;background:var(--pn-va) 0 0/4px 240px repeat
 
 #v-origins .gtk{margin-top:56px;max-width:640px}
 #v-origins .gtk>p{margin-bottom:12px}
+
+/* feed: single centred frame or airy contact-sheet grid, with a quiet bottom bar */
+#v-feed{min-height:calc(100vh - var(--pad) - 64px);display:none;flex-direction:column}
+#v-feed.on{display:flex}
+#v-feed .feed-single{flex:1 1 auto;display:grid;place-items:center;padding:24px 24px 40px}
+#v-feed .photo-btn{position:relative;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+#v-feed .photo-btn:focus-visible img{outline:2px solid var(--ink);outline-offset:4px}
+#v-feed .photo-frame{position:relative;display:grid;place-items:center}
+#v-feed .photo-frame img{display:block;width:auto;height:auto;max-width:min(100%,680px);max-height:74vh;object-fit:contain;transition:opacity 160ms cubic-bezier(.23,1,.32,1)}
+#v-feed .photo-frame img.fading{opacity:0}
+#v-feed .feed-grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr));column-gap:clamp(28px,3.6vw,54px);row-gap:clamp(44px,5.6vw,78px);padding:52px 24px 56px;align-content:start}
+#v-feed .feed-grid button{display:grid;place-items:center;aspect-ratio:1/1;padding:0;border:0;background:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#v-feed .feed-grid img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;transition:transform 160ms cubic-bezier(.23,1,.32,1),opacity 160ms ease}
+#v-feed .feed-grid button:hover img{transform:scale(1.04)}
+#v-feed .feed-grid[hidden],#v-feed .feed-single[hidden]{display:none}
+#v-feed .feed-bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 24px var(--pad);background:var(--bg);font-family:'Neue Haas Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.014em;transition:background-color .3s}
+#v-feed .feed-bar::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;pointer-events:none;background:var(--pn-a) 0 0/240px 4px repeat-x,var(--pn-b) 91px 0/370px 4px repeat-x}
+#v-feed .feed-modes{display:flex;gap:16px;align-items:baseline}
+#v-feed .feed-modes button{font:inherit;letter-spacing:inherit;padding:0;border:0;background:none;color:var(--mute);cursor:pointer;transition:color .15s ease}
+#v-feed .feed-modes button:hover{color:var(--ink)}
+#v-feed .feed-modes button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#v-feed .photo-count{font-variant-numeric:tabular-nums;color:var(--mute)}
+@media(max-width:820px){
+  #v-feed{min-height:60vh}
+  #v-feed .feed-single{min-height:54vh;padding:16px 0 32px}
+  #v-feed .photo-frame img{max-width:100%;max-height:62vh}
+  #v-feed .feed-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));column-gap:20px;row-gap:32px;padding:24px 0 40px}
+  #v-feed .feed-bar{position:static;padding:14px 0 0}
+}
+@media(prefers-reduced-motion:reduce){#v-feed .photo-frame img,#v-feed .feed-grid img{transition:none}}
 </style>
 </head>
 <body>
@@ -374,17 +407,8 @@ i.addEventListener('click',end);addEventListener('keydown',end,{once:true});setT
   <!-- SHOP -->
   <div class="view" id="v-shop">
     <div class="sub">
-      <a class="back" href="#">&larr; Home</a>
-      <div class="sub-head"><div class="txt"><p>Shop</p><p class="mute">Coming soon (!)</p></div></div>
-      <div class="sub-head">
-        <p class="mute">On its way</p>
-        <div class="copy"><p>Jerseys, hats, mugs and a few things we haven&rsquo;t shown yet. Follow <a href="https://www.instagram.com/thesonndr/" target="_blank" rel="noopener"><u>@thesonndr</u></a> to hear first.</p></div>
-      </div>
-      <div class="grid">
-        <figure><div class="media"><img src="assets/shop/jersey.jpg" alt="Sonndr futbol jersey"></div><p class="mute">Futbol jersey</p></figure>
-        <figure><div class="media"><img src="assets/shop/hat.jpg" alt="Sonndr hat"></div><p class="mute">Hat</p></figure>
-        <figure><div class="media"><img src="assets/shop/mug.jpg" alt="Sonndr mug"></div><p class="mute">Mug</p></figure>
-      </div>
+      <div class="sub-head ev-title"><div class="txt"><p>Shop</p><p class="mute">Coming soon</p></div></div>
+      <div class="tall shop-soon"><img src="assets/shop/jersey.jpg" alt="Sonndr brown futbol jersey"></div>
     </div>
   </div>
 
@@ -426,11 +450,28 @@ i.addEventListener('click',end);addEventListener('keydown',end,{once:true});setT
     </div>
   </div>
 
+  <!-- FEED -->
+  <div class="view" id="v-feed">
+    <div class="feed-single" id="feed-single">
+      <button class="photo-btn" id="photo-btn" type="button" aria-label="Next photo">
+        <span class="photo-frame"><img id="photo-img" alt=""></span>
+      </button>
+    </div>
+    <div class="feed-grid" id="feed-grid" hidden></div>
+    <div class="feed-bar">
+      <div class="feed-modes" role="group" aria-label="Feed layout">
+        <button type="button" data-mode="single" aria-pressed="true">Single</button>
+        <button type="button" data-mode="grid" aria-pressed="false">Grid</button>
+      </div>
+      <span class="photo-count" id="photo-count" aria-live="polite"></span>
+    </div>
+  </div>
+
 </main>
 
 <aside>
   <div class="name"><a class="mark" href="#" aria-label="Sonndr Cafe home"><i class="l w-let"></i><i class="l w-cup"></i></a><span class="clock" aria-hidden="true"></span></div>
-  <p class="nav"><a href="#menu">Menu</a><br><a href="#events">Events</a><br><a href="#origins">Story</a><br><a href="#work-with-us">Get Involved</a><br><a href="#shop">Shop</a></p>
+  <p class="nav"><a href="#menu">Menu</a><br><a href="#events">Events</a><br><a href="#feed">Feed</a><br><a href="#origins">Story</a><br><a href="#work-with-us">Get Involved</a><br><a href="#shop">Shop</a></p>
   <div class="gap"></div>
   <p id="site-address"><a href="https://maps.google.com/?q=1068+Dundas+St+W,+Toronto" target="_blank" rel="noopener">1068 Dundas Street West</a><br>Toronto</p>
   <div class="gap"></div>
@@ -565,9 +606,72 @@ i.addEventListener('click',end);addEventListener('keydown',end,{once:true});setT
   });
 }
 
+/* ---- feed: edited in content/photos.json; single photo click-through or contact-sheet grid ---- */
+{
+  const view=document.getElementById('v-feed'),single=document.getElementById('feed-single'),grid=document.getElementById('feed-grid');
+  const btn=document.getElementById('photo-btn'),img=document.getElementById('photo-img'),count=document.getElementById('photo-count');
+  const modeBtns=[...view.querySelectorAll('.feed-modes button')];
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  let list=[],idx=0,seq=0,timer=null,mode='single';
+  const pad=n=>String(n).padStart(2,'0');
+  const updateCount=()=>{if(!list.length){count.textContent='';return}count.textContent=mode==='single'?`${pad(idx+1)} / ${pad(list.length)}`:`${list.length} photos`};
+  const preload=i=>{if(!list.length)return;[1,2,-1].forEach(d=>{const p=list[(i+d+list.length)%list.length];if(p&&p.src){const im=new Image();im.src=p.src}})};
+  const setMode=m=>{
+    mode=m;
+    single.hidden=m!=='single';
+    grid.hidden=m!=='grid';
+    modeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+    updateCount();
+    if(m==='single')window.scrollTo(0,0);
+  };
+  const showPhoto=(i,instant)=>{
+    if(!list.length)return;
+    idx=(i+list.length)%list.length;
+    const item=list[idx],token=++seq;
+    updateCount();
+    preload(idx);
+    clearTimeout(timer);
+    const swap=()=>{
+      if(token!==seq)return;
+      img.alt=item.alt||'';
+      img.src=item.src;
+      const reveal=()=>{if(token===seq)img.classList.remove('fading')};
+      if(img.decode)img.decode().then(reveal,reveal);else reveal();
+    };
+    if(instant||reduced.matches){img.classList.remove('fading');swap();return}
+    img.classList.add('fading');
+    timer=setTimeout(swap,120);
+  };
+  const buildGrid=()=>{
+    grid.innerHTML='';
+    list.forEach((item,i)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('aria-label',`View photo ${i+1} of ${list.length}`);
+      const im=document.createElement('img');
+      im.src=item.src;im.alt=item.alt||'';im.loading='lazy';im.decoding='async';
+      b.appendChild(im);
+      b.addEventListener('click',()=>{setMode('single');showPhoto(i,true)});
+      grid.appendChild(b);
+    });
+  };
+  fetch('content/photos.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+    list=(d.photos||[]).filter(p=>p&&p.src);
+    if(list.length){buildGrid();showPhoto(0,true)}
+  }).catch(()=>{});
+  btn.addEventListener('click',()=>showPhoto(idx+1,false));
+  modeBtns.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  addEventListener('keydown',e=>{
+    if(!view.classList.contains('on')||mode!=='single'||!list.length)return;
+    if(document.querySelector('.film-modal.on'))return;
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();showPhoto(idx+1,false)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(idx-1,false)}
+  });
+}
+
 /* ---- routing + video ---- */
 {
-  const views=['events','menu','origins','shop','work-with-us'];
+  const views=['events','menu','origins','shop','work-with-us','feed'];
   const vids=[...document.querySelectorAll('video[data-lazyplay]')];
   const play=v=>{const p=v.play();p&&p.catch&&p.catch(()=>{})};
   let vo=null;
