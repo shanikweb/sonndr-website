@@ -1,0 +1,81 @@
+{
+  "note": "Oat, soy and almond milk available. Pastries from Breadhead and Tori's Bakeshop, with vegan and gluten-free options.",
+  "sections": [
+    { "name": "Coffee", "items": [
+      { "name": "Latte", "price": "$5.45" },
+      { "name": "Mocha", "price": "$5.55" },
+      { "name": "Cappuccino", "price": "$4.95" },
+      { "name": "Sonndr", "price": "$4.95" },
+      { "name": "Flat white", "price": "$4.85" },
+      { "name": "Cold brew", "price": "$4.75" },
+      { "name": "Cortado", "price": "$4.45" },
+      { "name": "Macchiato", "price": "$4.25" },
+      { "name": "Americano", "price": "$4.15" },
+      { "name": "Espresso", "price": "$3.95" },
+      { "name": "Drip", "price": "$3.50" }
+    ] },
+    { "name": "Not coffee", "items": [
+      { "name": "Matcha latte", "price": "$5.95" },
+      { "name": "London fog", "price": "$5.25" },
+      { "name": "Chai latte", "price": "$5.25" },
+      { "name": "Hot chocolate", "price": "$4.60" },
+      { "name": "Tea", "price": "$4.25" },
+      { "name": "Soda", "price": "$4.25" },
+      { "name": "Juice", "price": "$4.00" },
+      { "name": "Sparkling water", "price": "$3.50" },
+      { "name": "Still water", "price": "$3.25" }
+    ] },
+    { "name": "Extras", "items": [
+      { "name": "Extra espresso", "price": "$2.00" },
+      { "name": "Non-dairy milk", "price": "$1.00" }
+    ] },
+    { "name": "Pastries", "items": [] },
+    { "name": "Snacks", "items": [
+      { "name": "Himalayan salt potato chips", "desc": "Antonio Romero, Spain", "price": "$6" },
+      { "name": "Mates cheese crisps", "desc": "Gouda cheese puffs", "price": "$5" },
+      { "name": "Marcona fried almonds", "desc": "Antonio Romero, Spain", "price": "$7" },
+      { "name": "Manzanilla olives", "desc": "Anchovy flavour, Spain", "price": "$8" },
+      { "name": "Beemster Classic gouda", "desc": "Aged 18 months, Holland. With Vilmas sesame seed crackers (GF)", "price": "$14" },
+      { "name": "Bel Haven brie", "desc": "Albert Leap, Canada. With Vilmas sesame seed crackers (GF)", "price": "$14" },
+      { "name": "Cows Creamery cheddar", "desc": "Aged 3 years. With Vilmas sesame seed crackers (GF)", "price": "$14" },
+      { "name": "Mini dried saucissons", "desc": "Le Batistou, France", "price": "$15" },
+      { "name": "La Brújula sardines", "desc": "In tomato, onion and pepper sauce, Spain", "price": "$19" }
+    ] },
+    { "name": "Add-ons", "items": [
+      { "name": "Baileys", "price": "$4" },
+      { "name": "Sesame crackers", "price": "$3.50" }
+    ] },
+    { "name": "Red wine", "items": [
+      { "name": "Miragem ’24", "desc": "Alentejo, Portugal. Blackcurrant, dark plum, wild blackberry; like a Cabernet Sauvignon", "price": "$14 / $70" },
+      { "name": "Portal ’23", "desc": "Douro Valley, Portugal. Bright red cherry, wild blackberries, dark plum; like a Bordeaux or Rioja", "price": "$15 / $75" }
+    ] },
+    { "name": "White wine", "items": [
+      { "name": "Coelheiros ’24", "desc": "Alentejo, Portugal. Fresh lime, grapefruit peel, honeydew; like a Sauvignon Blanc", "price": "$15 / $75" },
+      { "name": "Claire de Lune Riesling ’22", "desc": "Niagara Peninsula, Canada. Fresh apples, lemongrass and lime zest; dry, salty white", "price": "$15 / $75" }
+    ] },
+    { "name": "Beer", "items": [
+      { "name": "Asahi", "desc": "330ml, 5.0%", "price": "$10" },
+      { "name": "Red Stripe", "desc": "330ml, 4.7%", "price": "$10" },
+      { "name": "Burdock Lager", "desc": "330ml, 4.5%", "price": "$9" },
+      { "name": "Burdock Tuesday", "desc": "330ml, 5.2%", "price": "$9" }
+    ] },
+    { "name": "Cider", "items": [
+      { "name": "Heartwood Eve Goes Badass", "desc": "330ml, 6.8%", "price": "$9" },
+      { "name": "Heartwood Hoppity", "desc": "330ml, 6.8%", "price": "$9" },
+      { "name": "Revel Sidro", "desc": "473ml, 5.8%", "price": "$11" }
+    ] },
+    { "name": "Seltzer", "items": [
+      { "name": "Willibald Grape", "desc": "330ml, 5.0%", "price": "$9" },
+      { "name": "Willibald Green", "desc": "330ml, 5.0%", "price": "$9" }
+    ] },
+    { "name": "Non-alcoholic", "items": [
+      { "name": "Asahi 0%", "desc": "330ml", "price": "$8" },
+      { "name": "Drinks Farm Sugar Bush", "desc": "330ml", "price": "$6" },
+      { "name": "Copenhagen Sparkling Tea", "desc": "5oz", "price": "$12" }
+    ] },
+    { "name": "Coffee cocktails", "items": [
+      { "name": "Carajillo", "desc": "Spanish espresso martini: espresso, 2oz Licor 43", "price": "$16" },
+      { "name": "AeroBailey’s", "desc": "Steamed short iced americano, Baileys Irish cream", "price": "$9" }
+    ] }
+  ]
+}

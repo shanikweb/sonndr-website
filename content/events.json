@@ -1,0 +1,40 @@
+{
+  "upcoming": {
+    "title": "Canned Food & Winter Coat Drive",
+    "date": "Dec 8 – Christmas Eve",
+    "link": "https://www.instagram.com/p/DgsHPlqiIoz/",
+    "thumb": "assets/events/coat-drive.jpg"
+  },
+  "past": [
+    {
+      "title": "RunAsYouAre Toronto",
+      "date": "October 2026",
+      "link": "https://www.instagram.com/p/DeKg31XAe0S/",
+      "thumb": "assets/events/runasyouare.jpg"
+    },
+    {
+      "title": "Futbol Function: The Final, with FC Cold Sand",
+      "date": "July 19, 2026",
+      "link": "https://www.instagram.com/p/Da8dK0_xbeU/",
+      "thumb": "assets/events/futbol-final.jpg"
+    },
+    {
+      "title": "Wine & Olive Oil Tasting, with Food and Wines of Portugal",
+      "date": "June 17, 2026",
+      "link": "https://www.instagram.com/p/DZXnjLojmxK/",
+      "thumb": "assets/events/wine-olive-oil.jpg"
+    },
+    {
+      "title": "Sunday Pace Jersey Release",
+      "date": "June 7, 2026",
+      "link": "https://www.instagram.com/p/DZKbShuEUYc/",
+      "thumb": "assets/events/sunday-pace.jpg"
+    },
+    {
+      "title": "Closing Soon Burger Pop-Up",
+      "date": "May 17, 2026",
+      "link": "https://www.instagram.com/p/DYPSrIoOchA/",
+      "thumb": "assets/events/closing-soon.jpg"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# local working files, not part of the site
+_old/
+.claude/
+.agents/
+AGENTS.md
+CLAUDE.md
+skills-lock.json
+Website Refresh (Sonndr).md
+.DS_Store

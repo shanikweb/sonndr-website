@@ -1,0 +1,55 @@
+{
+  "address": {
+    "street": "1068 Dundas Street West",
+    "city": "Toronto",
+    "map": "https://maps.google.com/?q=1068+Dundas+St+W,+Toronto"
+  },
+  "hours": [
+    {
+      "days": "Sun to Wed",
+      "time": "8am to 5pm"
+    },
+    {
+      "days": "Thu to Sat",
+      "time": "8am to 10pm"
+    }
+  ],
+  "email": "hello@sonndr.ca",
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/thesonndr/"
+    },
+    {
+      "label": "Radio",
+      "url": "https://soundcloud.com/sonndrradio"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you take reservations?",
+      "answer": "No, first come first served"
+    },
+    {
+      "question": "Are dogs welcome?",
+      "answer": "On the patio and at the till"
+    },
+    {
+      "question": "How can I pay?",
+      "answer": "Cash, debit or credit"
+    },
+    {
+      "question": "Alternative milks?",
+      "answer": "Oat, soy and almond"
+    },
+    {
+      "question": "Can I bring outside food?",
+      "answer": "Not inside, please"
+    },
+    {
+      "question": "Can I book the space?",
+      "answer": "Ask us",
+      "link": "#work-with-us"
+    }
+  ]
+}

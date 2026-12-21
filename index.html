@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonndr Cafe</title>
+<meta name="claude:search" content="A minimal café website for Sonndr Cafe at 1068 Dundas St W, Toronto: a fixed information column with address, contact, Instagram and SoundCloud beside large photo and video rows for Events, Menu, Origins, Shop and Get Involved. Events is a hover-thumbnail list of the upcoming and last five events; Get Involved is an enquiry form for partnerships, collaborations and space rentals. Mint-grey paper or green, blue and maroon poster palettes, picked at random on each visit; Neue Haas Grotesk type, thin rules.">
+<link rel="preload" href="fonts/haas-55Roman.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Neue Haas Grotesk Display (Commercial Type) — desktop licence; needs a web licence before going public */
+@font-face{font-family:'Neue Haas Grotesk';src:url(fonts/haas-45Light.woff2) format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk';src:url(fonts/haas-55Roman.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk';src:url(fonts/haas-65Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk';src:url(fonts/haas-75Bold.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+/* light: mint-grey paper from the Sidewalk Sessions poster, text in shades of black */
+:root{--bg:#e9eae1;--ink:#161816;--mute:#6c6f68;--line:#cfd1c5;--ph:#dfe2d6;--accent:#0f100f;--accent2:#3a3c38;--mint:#55584f;--side:clamp(280px,28vw,380px);--pad:12px;color-scheme:light}
+/* colour palettes, after the FC Cold Sand x Sonndr Copa America posters: cream type, one bright label colour */
+:root:is([data-theme=green],[data-theme=blue],[data-theme=maroon]){--ink:#fbf6e9;--accent2:#fbf6e9;--mute:rgba(251,246,233,.72);--line:rgba(251,246,233,.3);color-scheme:dark}
+:root[data-theme=green]{--bg:#1f807f;--ink:#efe9dd;--accent:#efe9dd;--accent2:#efe9dd;--mint:#efe9dd;--mute:rgba(239,233,221,.66);--line:rgba(239,233,221,.26);--ph:#196968}
+:root[data-theme=blue]{--bg:#33679a;--accent:#93e2a8;--mint:#93e2a8;--ph:#2c5985;--dot:#33679a;--dot2:#93e2a8}
+:root[data-theme=maroon]{--bg:#8a3442;--accent:#cfa3ef;--mint:#cfa3ef;--ph:#772c39;--dot:#8a3442;--dot2:#cfa3ef}
+body{transition:background-color .3s,color .3s}
+/* paper: grain and a soft vignette (light mode only) */
+:root body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;mix-blend-mode:multiply;
+background:
+ radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(90,100,85,.10)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .34 0 0 0 0 .3 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink)}
+.row .txt>p:first-child,.sub-head .txt>p:first-child,.nav a{color:var(--accent)}
+.row .txt a,.back,.ev-more,.copy a{color:var(--accent2)}
+.ev-label{color:var(--mint)!important}
+
+
+.swatches{display:flex;gap:8px;align-items:center}
+.swatches button{width:10px;height:10px;border-radius:50%;padding:0;cursor:pointer;background:var(--d);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);transition:transform .15s ease}
+.swatches button:hover{transform:scale(1.18)}
+.clock{font-variant-numeric:tabular-nums}
+/* one typeface: Neue Haas Grotesk everywhere. Body copy at 15px; the information layer below stays at 13px;
+   Neue Haas Grotesk is the information layer (nav, address, hours, clock, dates, labels, links, form) */
+aside,.ev-head,.ev-label,.ev-cols>span:not(.t),.row .txt a,.back,.ev-more,form,button.send,.note,.list .mute,.menu .item small,figcaption{font-family:'Neue Haas Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.014em;word-spacing:.04em}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.2 'Neue Haas Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+p,h1,h2,ul{margin:0;font-size:inherit;font-weight:400}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+.mute{color:var(--mute)}
+.gap{height:1.2em}
+
+.page{display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:var(--pad);padding:0 var(--pad);min-height:100vh}
+main{padding-top:var(--pad);padding-bottom:64px}
+aside{position:sticky;top:0;align-self:start;height:100vh;border-left:1px solid var(--line);padding:var(--pad) 0 var(--pad) var(--pad);display:flex;flex-direction:column}
+.name{display:flex;justify-content:space-between;align-items:center;padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.name img{width:36px;height:auto;border-radius:2px}
+aside .foot{margin-top:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+/* sits one nav-gap under Radio; the drawing's own top margin is netted out */
+.guy{flex:none;display:flex;justify-content:flex-start;margin-top:calc(1.2em - min(36%,100px) * 0.137 + 75px)}
+/* transparent PNG used as a mask, so the drawing takes the ink colour in light and dark */
+/* the PNG has ~3% clear margin left of the shoulder; the negative margin puts the shoulder on the text edge */
+.guy .fig{position:relative;display:block;width:min(36%,100px);margin-left:calc(min(36%,100px) * -0.029);aspect-ratio:700/1388}
+/* the drawing is three stacked masks (body, the paper's opaque sheet, the paper's ink) so the paper can move on its own */
+.guy .l{position:absolute;inset:0;background:var(--ink);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;transition:background-color .3s}
+.guy .body{--m:url(assets/guy-body.png)}
+.guy .sheet{--m:url(assets/guy-sheet.png);background:var(--bg)}
+.guy .ink{--m:url(assets/guy-paper.png)}
+.guy .paper{position:absolute;inset:0;transform-origin:41.1% 34.9%;animation:paper 9s ease-in-out infinite}
+@keyframes paper{0%,18%{transform:rotate(0)}30%{transform:rotate(-2.6deg) translateY(-.6px)}40%{transform:rotate(-2.2deg) translateY(-.4px)}52%,70%{transform:rotate(.4deg)}80%{transform:rotate(1.4deg)}92%,100%{transform:rotate(0)}}
+.guy svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.guy .w{fill:none;stroke-linecap:round;opacity:0;transform-box:view-box;animation:steam 3.6s ease-out infinite}
+.guy .w:nth-child(2){animation-delay:1.8s}
+.guy .w .h{stroke:var(--bg);stroke-width:16}
+.guy .w .s{stroke:var(--ink);stroke-width:6}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+@media(prefers-reduced-motion:reduce){.guy .paper,.guy .w{animation:none}.guy .w{opacity:.8}}
+.note{font-size:11px;color:var(--mute);margin-top:16px}
+
+/* home rows */
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--pad);border-top:1px solid var(--line);padding:10px 0 var(--pad)}
+.row .media{aspect-ratio:4/5;background:var(--ph);overflow:hidden;display:block}
+.row .txt{display:flex;flex-direction:column;gap:2px;padding-top:6px;font-size:16px}
+.row .txt a{margin-top:2px}
+
+/* sub pages */
+.view{display:none}
+.view.on{display:block}
+.sub{border-top:1px solid var(--line);padding-top:10px}
+.sub-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--pad);margin-bottom:28px}
+.sub-head .txt{display:flex;flex-direction:column;gap:2px}
+.copy{max-width:46ch;font-size:15px;line-height:1.45;display:flex;flex-direction:column;gap:1em}
+.copy em{font-style:italic}
+.tall{aspect-ratio:4/5;background:var(--ph);overflow:hidden}
+.pair{display:grid;grid-template-columns:275fr 413fr;gap:var(--pad);margin-bottom:6px}
+.pair div{background:var(--ph);overflow:hidden;aspect-ratio:auto}
+.grid{display:grid;gap:var(--pad);grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.grid .media{aspect-ratio:4/5;background:var(--ph);overflow:hidden}
+.grid figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.list{list-style:none;padding:0;border-top:1px solid var(--line);max-width:640px}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--pad);padding:9px 0;border-bottom:1px solid var(--line)}
+.list li .mute{text-align:right}
+.back{display:inline-block;margin-bottom:10px}
+.cap{margin-bottom:28px}
+
+/* events: list with a thumbnail that follows the cursor */
+.ev{position:relative}
+.ev-list{width:100%;max-width:640px}
+.ev-cols{display:grid;align-items:baseline;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) auto;gap:var(--pad)}
+.ev-head{padding-bottom:8px}
+.ev-label{padding:22px 0 8px}
+.ev ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.ev li a{display:block;padding:7px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:opacity .15s ease}
+.ev li a:hover .t{text-decoration:underline;text-underline-offset:2px}
+.ev .r{text-align:right}
+.ev.dim li a{opacity:.25}
+.ev.dim li a.on{opacity:1}
+.ev .tn{display:none}
+/* events page: title and intro in the nav's typeface, larger; the list gets room to breathe */
+.ev-title{font-family:'Neue Haas Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.005em;margin:8px 0 48px}
+.ev-title .txt{gap:6px}
+.ev-title .txt>p:first-child{font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.ev-title .txt>p.mute{font-size:17px;line-height:1.35;max-width:44ch}
+.ev .ev-head{padding-bottom:12px}
+.ev .ev-label{padding:40px 0 12px}
+.ev li a{padding:13px 0}
+.ev-more{margin-top:32px}
+/* same treatment on Menu, Story and Get Involved: content inset from the rule's left end, roomier rows */
+:is(#v-events,#v-menu,#v-origins,#v-work-with-us) .sub{padding-left:24px}
+@media(max-width:820px){:is(#v-events,#v-menu,#v-origins,#v-work-with-us) .sub{padding-left:0}}
+#v-menu .menu{max-width:640px}
+#v-menu .menu h2{padding:40px 0 12px}
+#v-menu .menu h2:first-child{padding-top:0}
+#v-menu .one>.ev-label{padding-bottom:12px}
+#v-menu .menu .list li{padding:13px 0}
+#v-origins .sub-head{margin-bottom:48px}
+#v-origins .list li{padding:13px 0}
+#v-work-with-us .one>.copy{margin-bottom:40px;max-width:52ch}
+#v-work-with-us form{max-width:520px;gap:28px}
+#v-work-with-us .wwu-intro{font-size:18px;line-height:1.4;max-width:44ch}
+/* one column: every field on its own line, top to bottom */
+#v-work-with-us .two{display:contents}
+.ev-thumb{position:absolute;left:0;top:0;width:clamp(160px,18vw,240px);aspect-ratio:4/5;pointer-events:none;z-index:3;opacity:0;transition:opacity .12s ease;background:var(--ph)}
+.ev-thumb.on{opacity:1}
+.ev-more{display:inline-block;margin-top:22px}
+.empty{padding:7px 0;border-bottom:1px solid var(--line)}
+@media(hover:none){
+  .ev-thumb{display:none}
+  .ev li a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--pad);align-items:center}
+  .ev .tn{display:block;width:44px;aspect-ratio:4/5;background:var(--ph);overflow:hidden}
+  .ev-head{padding-left:calc(44px + var(--pad))}
+}
+
+/* menu and get involved: one column under the heading, full width like the events list */
+.one{margin-bottom:28px}
+.one>.ev-label{padding-top:0}
+.one>.copy{margin-bottom:28px}
+.one form{max-width:none}
+.menu .list{max-width:none}
+.menu .list li{padding:7px 0}
+
+/* menu */
+.menu{max-width:none}
+.menu h2{padding:22px 0 8px}
+.menu h2:first-child{padding-top:0}
+.menu .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--pad)}
+.menu .item small{display:block;color:var(--mute);font-size:inherit;margin-top:2px}
+
+/* form */
+form{max-width:560px;display:flex;flex-direction:column;gap:18px}
+label{display:flex;flex-direction:column;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0;width:100%;outline:none;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:20px}
+select option{color:#111;background:#fff}
+textarea{min-height:120px;resize:vertical;line-height:1.4}
+::placeholder{color:var(--mute);opacity:.7}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink)}
+.opt{color:var(--mute)}
+.hp{position:absolute;left:-9999px}
+button.send{font:inherit;font-size:13px;align-self:flex-start;background:var(--accent);color:var(--bg);border:0;padding:10px 22px;cursor:pointer}
+button.send:hover{opacity:.85}
+.sent{font-size:15px;line-height:1.45;max-width:46ch}
+
+@media(max-width:820px){
+  .page{grid-template-columns:1fr;padding:0 var(--pad);align-content:start}
+  aside{position:static;height:auto;border-left:0;padding:var(--pad) 0 28px;order:-1;font-size:15px;line-height:1.3}
+  aside .foot{margin-top:16px}
+  .guy{display:none}
+  body{font-size:15px}
+  .row,.sub-head{grid-template-columns:1fr}
+  .row .txt{order:-1;padding:0 0 8px}
+  .ev-cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+  .ev .hide-sm{display:none}
+  .ev-list{width:auto}
+  .ev{min-height:0}
+  .two{grid-template-columns:1fr}
+}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---- film: a small muted loop in the side column, above the dots; click opens the full film with sound ---- */
+.film{display:block;position:relative;width:min(100%,96px);aspect-ratio:4/3;margin-top:auto;margin-bottom:14px;padding:0;border:0;background:var(--ph);border-radius:4px;overflow:hidden;cursor:pointer;flex:none;box-shadow:0 6px 24px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.12);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.film+.foot{margin-top:0}
+.film video{pointer-events:none}
+.film:active{transform:scale(.97)}
+.film-modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:56px 24px 24px;background:rgba(14,15,14,.92);opacity:0;visibility:hidden;transition:opacity 220ms ease,visibility 0s linear 220ms}
+.film-modal.on{opacity:1;visibility:visible;transition:opacity 220ms ease}
+.film-modal video{width:auto;height:auto;max-width:min(1200px,100%);max-height:calc(100vh - 96px);object-fit:contain;transform:scale(.97);transition:transform 260ms cubic-bezier(.23,1,.32,1)}
+.film-modal.on video{transform:none}
+.film-close{position:absolute;top:16px;right:20px;font:inherit;font-family:'Neue Haas Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.014em;color:#efe9dd;background:none;border:0;padding:4px;cursor:pointer}
+.film-close:hover{text-decoration:underline;text-underline-offset:2px}
+@media(prefers-reduced-motion:reduce){.film-modal video{transition:none;transform:none}}
+/* short windows: keep the side column's spacing, pull the drawing up and shrink the film so the dots stay on screen */
+aside>*{flex-shrink:0}
+@media(max-height:860px){.guy{margin-top:calc(1.2em - min(36%,100px) * 0.137)}.film{width:min(100%,84px)}}
+@media(max-height:740px){.guy{display:none}}
+/* no film on phones */
+@media(max-width:820px){.film{display:none}}
+/* film card: top right of the side column, under the clock and level with the nav */
+aside .film{position:absolute;top:calc(var(--pad) + 47px);right:0;margin:0}
+/* sidebar drawing: one of three, picked at random on each load; all are masks, so they take the palette's ink */
+.guy .fig:not(.on){display:none}
+.guy .fig.duo{width:min(40%,130px);margin-left:0;aspect-ratio:600/968}
+.guy .fig.word{width:min(70%,190px);margin-left:0;aspect-ratio:1200/206}
+.guy .duo-ink{--m:url(assets/logo-duo.png)}
+.guy .w-let{--m:url(assets/logo-word-letters.png)}
+/* the wordmark's cup takes the palette's label colour (grey on paper, cream, mint or lilac on the others) */
+.guy .w-cup{--m:url(assets/logo-word-cup.png);background:var(--mint)}
+.guy:is([data-v=duo],[data-v=word]){margin-top:calc(1.2em + 75px)}
+@media(max-height:860px){.guy:is([data-v=duo],[data-v=word]){margin-top:1.2em}}
+/* side column as two blocks: nav + info at the top, mark + dots at the bottom; the mark sits on the foot rule instead of floating mid-column */
+/* the drawing and the film card share one bottom row, bottoms aligned, sitting on the foot rule */
+/* below the info: the drawing sits centred in the space between Radio and the film card; the card sits on the foot rule */
+aside .base{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:0}
+aside .base .guy,aside .base .guy:is([data-v=duo],[data-v=word]){align-self:stretch;margin:auto 0;padding:24px 0}
+aside .base .film{margin-bottom:16px}
+@media(max-height:740px){aside .base .film{margin-top:auto}}
+aside .base~.foot{margin-top:0}
+/* top of the column: the Sonndr wordmark in place of the plain name, level with the clock, no rule under it */
+aside .name{border-bottom:0;padding:6px 0 0;margin-bottom:36px;align-items:center}
+.name .mark{position:relative;display:block;width:116px;aspect-ratio:1200/206}
+.name .mark:hover{text-decoration:none;opacity:.8}
+.name .mark .l{position:absolute;inset:0;background:var(--ink);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;transition:background-color .3s}
+.name .w-let{--m:url(assets/logo-word-letters.png)}
+.name .mark .w-cup{--m:url(assets/logo-word-cup.png);background:var(--mint)}
+/* drawing off for now (markup kept); the film card takes its spot, centred between Radio and the foot, a bit larger */
+aside .base .guy{display:none}
+/* nav links a size up from the info lines */
+aside .nav{font-size:16px;line-height:1.25}
+aside .base .film{width:min(100%,140px);margin:auto 0 18px}
+/* film card and palette dots sit on the right edge of the column */
+aside .base .film:not(.free){align-self:flex-end}
+aside .foot{justify-content:flex-end}
+@media(max-width:820px){aside .base{display:none}aside .base~.foot{margin-top:16px}}
+/* film card flat like the rest of the column */
+aside .base .film{position:static;box-shadow:none;border-radius:6px}
+/* the film card can be picked up and dropped anywhere on the page; a plain click still plays the film */
+aside .film{touch-action:none;cursor:grab}
+aside .film.free{position:fixed;margin:0;z-index:55}
+aside .film.drag{cursor:grabbing;transform:scale(1.04) rotate(-1.5deg);box-shadow:0 14px 34px rgba(0,0,0,.22);transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms ease}
+aside .film.free:not(.drag){box-shadow:0 4px 14px rgba(0,0,0,.12)}
+/* home: no rules between sections, more air instead */
+.row{border-top:0;padding:0}
+.row+.row{margin-top:56px}
+@media(max-width:820px){.row+.row{margin-top:44px}}
+/* phones: the palette dots move from the top block to the very bottom of the page */
+@media(max-width:820px){
+  .page{position:relative}
+  main{padding-bottom:112px}
+  aside .foot,aside .base~.foot{position:absolute;left:var(--pad);right:var(--pad);bottom:0;margin:0;padding:16px 0 28px}
+}
+
+/* pencil dividers: every rule on the site is a slightly wobbly pencil line (blue pencil on paper, cream on the colour palettes).
+   Two tiles of different lengths overlap so the wobble never visibly repeats. Form fields keep straight lines. */
+:root{--pn-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='4'%3E%3Cpath d='M0.0 2.00 Q6.7 2.00 13.3 1.87 T26.7 1.74 Q33.3 1.74 40.0 1.61 T53.3 1.48 Q60.0 1.48 66.7 1.85 T80.0 2.23 Q86.7 2.23 93.3 1.79 T106.7 1.36 Q113.3 1.36 120.0 1.71 T133.3 2.05 Q140.0 2.05 146.7 1.93 T160.0 1.80 Q166.7 1.80 173.3 1.57 T186.7 1.34 Q193.3 1.34 200.0 1.67 T213.3 2.01 Q220.0 2.01 226.7 2.01 T240.0 2.00' fill='none' stroke='%233b3d39' stroke-opacity='0.150' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M0.0 2.00 Q5.0 2.00 10.0 1.65 T20.0 1.31 Q25.0 1.31 30.0 1.60 T40.0 1.90 Q45.0 1.90 50.0 1.63 T60.0 1.35 Q65.0 1.35 70.0 1.37 T80.0 1.39 Q85.0 1.39 90.0 1.64 T100.0 1.89 Q105.0 1.89 110.0 2.19 T120.0 2.49 Q125.0 2.49 130.0 1.96 T140.0 1.44 Q145.0 1.44 150.0 1.51 T160.0 1.58 Q165.0 1.58 170.0 1.89 T180.0 2.19 Q185.0 2.19 190.0 2.43 T200.0 2.67 Q205.0 2.67 210.0 2.39 T220.0 2.12 Q225.0 2.12 230.0 2.06 T240.0 2.00' fill='none' stroke='%233b3d39' stroke-opacity='0.084' stroke-width='.6' transform='translate(0 .35)'/%3E%3C/svg%3E");--pn-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='370' height='4'%3E%3Cpath d='M0.0 2.00 Q8.4 2.00 16.8 1.92 T33.6 1.85 Q42.0 1.85 50.5 2.28 T67.3 2.71 Q75.7 2.71 84.1 2.02 T100.9 1.32 Q109.3 1.32 117.7 1.93 T134.5 2.54 Q143.0 2.54 151.4 2.11 T168.2 1.68 Q176.6 1.68 185.0 1.58 T201.8 1.47 Q210.2 1.47 218.6 1.45 T235.5 1.43 Q243.9 1.43 252.3 1.57 T269.1 1.71 Q277.5 1.71 285.9 2.09 T302.7 2.47 Q311.1 2.47 319.5 2.00 T336.4 1.52 Q344.8 1.52 353.2 1.76 T370.0 2.00' fill='none' stroke='%233b3d39' stroke-opacity='0.144' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M0.0 2.00 Q6.6 2.00 13.2 2.06 T26.4 2.12 Q33.0 2.12 39.6 2.17 T52.9 2.21 Q59.5 2.21 66.1 2.01 T79.3 1.81 Q85.9 1.81 92.5 1.94 T105.7 2.07 Q112.3 2.07 118.9 1.71 T132.1 1.34 Q138.8 1.34 145.4 1.34 T158.6 1.34 Q165.2 1.34 171.8 1.45 T185.0 1.56 Q191.6 1.56 198.2 1.91 T211.4 2.27 Q218.0 2.27 224.6 2.08 T237.9 1.89 Q244.5 1.89 251.1 1.81 T264.3 1.72 Q270.9 1.72 277.5 1.92 T290.7 2.13 Q297.3 2.13 303.9 2.03 T317.1 1.93 Q323.8 1.93 330.4 1.81 T343.6 1.70 Q350.2 1.70 356.8 1.85 T370.0 2.00' fill='none' stroke='%233b3d39' stroke-opacity='0.066' stroke-width='.6' transform='translate(0 .35)'/%3E%3C/svg%3E");--pn-va:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='240'%3E%3Cg transform='matrix(0 1 1 0 0 0)'%3E%3Cpath d='M0.0 2.00 Q6.7 2.00 13.3 2.22 T26.7 2.44 Q33.3 2.44 40.0 2.37 T53.3 2.30 Q60.0 2.30 66.7 1.96 T80.0 1.62 Q86.7 1.62 93.3 1.86 T106.7 2.11 Q113.3 2.11 120.0 2.07 T133.3 2.04 Q140.0 2.04 146.7 2.30 T160.0 2.56 Q166.7 2.56 173.3 2.45 T186.7 2.34 Q193.3 2.34 200.0 2.01 T213.3 1.68 Q220.0 1.68 226.7 1.84 T240.0 2.00' fill='none' stroke='%233b3d39' stroke-opacity='0.150' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M0.0 2.00 Q5.0 2.00 10.0 2.36 T20.0 2.72 Q25.0 2.72 30.0 2.07 T40.0 1.43 Q45.0 1.43 50.0 1.65 T60.0 1.88 Q65.0 1.88 70.0 2.13 T80.0 2.39 Q85.0 2.39 90.0 1.93 T100.0 1.48 Q105.0 1.48 110.0 1.73 T120.0 1.98 Q125.0 1.98 130.0 1.65 T140.0 1.31 Q145.0 1.31 150.0 1.78 T160.0 2.25 Q165.0 2.25 170.0 2.32 T180.0 2.40 Q185.0 2.40 190.0 2.25 T200.0 2.11 Q205.0 2.11 210.0 2.34 T220.0 2.56 Q225.0 2.56 230.0 2.28 T240.0 2.00' fill='none' stroke='%233b3d39' stroke-opacity='0.084' stroke-width='.6' transform='translate(0 .35)'/%3E%3C/g%3E%3C/svg%3E");--pn-vb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='370'%3E%3Cg transform='matrix(0 1 1 0 0 0)'%3E%3Cpath d='M0.0 2.00 Q8.4 2.00 16.8 1.86 T33.6 1.72 Q42.0 1.72 50.5 2.01 T67.3 2.29 Q75.7 2.29 84.1 2.22 T100.9 2.14 Q109.3 2.14 117.7 2.13 T134.5 2.12 Q143.0 2.12 151.4 2.03 T168.2 1.93 Q176.6 1.93 185.0 2.22 T201.8 2.51 Q210.2 2.51 218.6 2.59 T235.5 2.67 Q243.9 2.67 252.3 2.31 T269.1 1.96 Q277.5 1.96 285.9 2.10 T302.7 2.25 Q311.1 2.25 319.5 1.79 T336.4 1.34 Q344.8 1.34 353.2 1.67 T370.0 2.00' fill='none' stroke='%233b3d39' stroke-opacity='0.144' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M0.0 2.00 Q6.6 2.00 13.2 2.15 T26.4 2.30 Q33.0 2.30 39.6 2.26 T52.9 2.22 Q59.5 2.22 66.1 2.48 T79.3 2.74 Q85.9 2.74 92.5 2.61 T105.7 2.48 Q112.3 2.48 118.9 2.08 T132.1 1.68 Q138.8 1.68 145.4 1.75 T158.6 1.83 Q165.2 1.83 171.8 2.04 T185.0 2.25 Q191.6 2.25 198.2 1.77 T211.4 1.28 Q218.0 1.28 224.6 1.61 T237.9 1.94 Q244.5 1.94 251.1 1.72 T264.3 1.50 Q270.9 1.50 277.5 1.46 T290.7 1.43 Q297.3 1.43 303.9 1.38 T317.1 1.34 Q323.8 1.34 330.4 1.87 T343.6 2.40 Q350.2 2.40 356.8 2.20 T370.0 2.00' fill='none' stroke='%233b3d39' stroke-opacity='0.066' stroke-width='.6' transform='translate(0 .35)'/%3E%3C/g%3E%3C/svg%3E")}
+:root:is([data-theme=green],[data-theme=blue],[data-theme=maroon]){--pn-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='4'%3E%3Cpath d='M0.0 2.00 Q6.7 2.00 13.3 1.72 T26.7 1.44 Q33.3 1.44 40.0 1.53 T53.3 1.62 Q60.0 1.62 66.7 1.73 T80.0 1.84 Q86.7 1.84 93.3 2.20 T106.7 2.56 Q113.3 2.56 120.0 1.96 T133.3 1.37 Q140.0 1.37 146.7 1.65 T160.0 1.92 Q166.7 1.92 173.3 2.00 T186.7 2.07 Q193.3 2.07 200.0 2.32 T213.3 2.58 Q220.0 2.58 226.7 2.29 T240.0 2.00' fill='none' stroke='%23fbf6e9' stroke-opacity='0.144' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M0.0 2.00 Q5.0 2.00 10.0 2.24 T20.0 2.48 Q25.0 2.48 30.0 2.51 T40.0 2.55 Q45.0 2.55 50.0 2.11 T60.0 1.67 Q65.0 1.67 70.0 1.77 T80.0 1.87 Q85.0 1.87 90.0 1.83 T100.0 1.79 Q105.0 1.79 110.0 2.18 T120.0 2.58 Q125.0 2.58 130.0 2.63 T140.0 2.69 Q145.0 2.69 150.0 2.08 T160.0 1.48 Q165.0 1.48 170.0 1.50 T180.0 1.51 Q185.0 1.51 190.0 1.56 T200.0 1.60 Q205.0 1.60 210.0 1.60 T220.0 1.60 Q225.0 1.60 230.0 1.80 T240.0 2.00' fill='none' stroke='%23fbf6e9' stroke-opacity='0.066' stroke-width='.6' transform='translate(0 .35)'/%3E%3C/svg%3E");--pn-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='370' height='4'%3E%3Cpath d='M0.0 2.00 Q8.4 2.00 16.8 1.99 T33.6 1.98 Q42.0 1.98 50.5 2.06 T67.3 2.13 Q75.7 2.13 84.1 1.89 T100.9 1.64 Q109.3 1.64 117.7 1.45 T134.5 1.26 Q143.0 1.26 151.4 1.57 T168.2 1.88 Q176.6 1.88 185.0 1.84 T201.8 1.80 Q210.2 1.80 218.6 1.95 T235.5 2.10 Q243.9 2.10 252.3 2.39 T269.1 2.68 Q277.5 2.68 285.9 2.48 T302.7 2.29 Q311.1 2.29 319.5 2.15 T336.4 2.02 Q344.8 2.02 353.2 2.01 T370.0 2.00' fill='none' stroke='%23fbf6e9' stroke-opacity='0.114' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M0.0 2.00 Q6.6 2.00 13.2 2.09 T26.4 2.18 Q33.0 2.18 39.6 2.22 T52.9 2.26 Q59.5 2.26 66.1 1.80 T79.3 1.33 Q85.9 1.33 92.5 1.97 T105.7 2.60 Q112.3 2.60 118.9 2.51 T132.1 2.42 Q138.8 2.42 145.4 2.49 T158.6 2.56 Q165.2 2.56 171.8 2.50 T185.0 2.45 Q191.6 2.45 198.2 2.14 T211.4 1.84 Q218.0 1.84 224.6 1.84 T237.9 1.85 Q244.5 1.85 251.1 1.63 T264.3 1.41 Q270.9 1.41 277.5 1.80 T290.7 2.20 Q297.3 2.20 303.9 1.77 T317.1 1.34 Q323.8 1.34 330.4 1.35 T343.6 1.35 Q350.2 1.35 356.8 1.68 T370.0 2.00' fill='none' stroke='%23fbf6e9' stroke-opacity='0.048' stroke-width='.6' transform='translate(0 .35)'/%3E%3C/svg%3E");--pn-va:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='240'%3E%3Cg transform='matrix(0 1 1 0 0 0)'%3E%3Cpath d='M0.0 2.00 Q6.7 2.00 13.3 1.78 T26.7 1.56 Q33.3 1.56 40.0 1.53 T53.3 1.49 Q60.0 1.49 66.7 1.63 T80.0 1.76 Q86.7 1.76 93.3 1.54 T106.7 1.33 Q113.3 1.33 120.0 1.29 T133.3 1.25 Q140.0 1.25 146.7 1.36 T160.0 1.48 Q166.7 1.48 173.3 1.44 T186.7 1.40 Q193.3 1.40 200.0 1.60 T213.3 1.80 Q220.0 1.80 226.7 1.90 T240.0 2.00' fill='none' stroke='%23fbf6e9' stroke-opacity='0.144' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M0.0 2.00 Q5.0 2.00 10.0 1.64 T20.0 1.29 Q25.0 1.29 30.0 1.92 T40.0 2.56 Q45.0 2.56 50.0 2.37 T60.0 2.17 Q65.0 2.17 70.0 1.82 T80.0 1.47 Q85.0 1.47 90.0 1.55 T100.0 1.63 Q105.0 1.63 110.0 1.70 T120.0 1.77 Q125.0 1.77 130.0 1.78 T140.0 1.80 Q145.0 1.80 150.0 1.62 T160.0 1.43 Q165.0 1.43 170.0 1.98 T180.0 2.52 Q185.0 2.52 190.0 2.63 T200.0 2.74 Q205.0 2.74 210.0 2.34 T220.0 1.95 Q225.0 1.95 230.0 1.97 T240.0 2.00' fill='none' stroke='%23fbf6e9' stroke-opacity='0.066' stroke-width='.6' transform='translate(0 .35)'/%3E%3C/g%3E%3C/svg%3E");--pn-vb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='370'%3E%3Cg transform='matrix(0 1 1 0 0 0)'%3E%3Cpath d='M0.0 2.00 Q8.4 2.00 16.8 1.99 T33.6 1.98 Q42.0 1.98 50.5 1.68 T67.3 1.38 Q75.7 1.38 84.1 1.39 T100.9 1.40 Q109.3 1.40 117.7 1.58 T134.5 1.76 Q143.0 1.76 151.4 1.71 T168.2 1.65 Q176.6 1.65 185.0 2.07 T201.8 2.49 Q210.2 2.49 218.6 1.99 T235.5 1.49 Q243.9 1.49 252.3 1.39 T269.1 1.28 Q277.5 1.28 285.9 1.98 T302.7 2.68 Q311.1 2.68 319.5 2.36 T336.4 2.04 Q344.8 2.04 353.2 2.02 T370.0 2.00' fill='none' stroke='%23fbf6e9' stroke-opacity='0.114' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M0.0 2.00 Q6.6 2.00 13.2 1.73 T26.4 1.47 Q33.0 1.47 39.6 1.77 T52.9 2.06 Q59.5 2.06 66.1 1.68 T79.3 1.29 Q85.9 1.29 92.5 1.67 T105.7 2.04 Q112.3 2.04 118.9 2.38 T132.1 2.72 Q138.8 2.72 145.4 2.63 T158.6 2.54 Q165.2 2.54 171.8 2.42 T185.0 2.29 Q191.6 2.29 198.2 1.97 T211.4 1.64 Q218.0 1.64 224.6 1.72 T237.9 1.80 Q244.5 1.80 251.1 1.65 T264.3 1.50 Q270.9 1.50 277.5 1.95 T290.7 2.41 Q297.3 2.41 303.9 2.23 T317.1 2.05 Q323.8 2.05 330.4 2.23 T343.6 2.42 Q350.2 2.42 356.8 2.21 T370.0 2.00' fill='none' stroke='%23fbf6e9' stroke-opacity='0.048' stroke-width='.6' transform='translate(0 .35)'/%3E%3C/g%3E%3C/svg%3E")}
+.row,.sub,.list,.ev ul,aside .foot{border-top-color:transparent;background:var(--pn-a) 0 0/240px 4px repeat-x,var(--pn-b) 91px 0/370px 4px repeat-x}
+.list li,.ev li a,.empty{border-bottom-color:transparent;background:var(--pn-a) 0 100%/240px 4px repeat-x,var(--pn-b) 137px 100%/370px 4px repeat-x}
+aside{border-left-color:transparent;background:var(--pn-va) 0 0/4px 240px repeat-y,var(--pn-vb) 0 53px/4px 370px repeat-y}
+@media(max-width:820px){aside{background:none}}
+
+/* opening: on the first load of a visit the crayon storefront sketches itself onto paper, then the site appears. A click skips it. */
+.intro{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:#e9eae1;cursor:pointer;transition:opacity .7s ease,visibility 0s linear .7s}
+.intro[hidden]{display:none}
+.intro.out{opacity:0;visibility:hidden}
+.intro svg{width:min(64vw,264px);height:auto;overflow:visible;-webkit-mask:radial-gradient(farthest-side,#000 72%,transparent);mask:radial-gradient(farthest-side,#000 72%,transparent)}
+.intro .scrib{fill:none;stroke:#fff;stroke-width:120;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:sketch 2.1s cubic-bezier(.45,.05,.4,1) .25s forwards}
+@keyframes sketch{to{stroke-dashoffset:0}}
+
+#v-origins .gtk{margin-top:56px;max-width:640px}
+#v-origins .gtk>p{margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="intro" hidden aria-hidden="true"><svg viewBox="0 0 528 692"><defs><mask id="sk" maskUnits="userSpaceOnUse" x="-200" y="-200" width="930" height="1100"><filter id="skb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter><path class="scrib" pathLength="1" filter="url(#skb)" d="M-140 -20 L670 38 L-140 96 L670 154 L-140 212 L670 270 L-140 328 L670 386 L-140 444 L670 502 L-140 560 L670 618 L-140 676 L670 734"/></mask></defs><image href="assets/storefront-drawing.png" width="528" height="692" mask="url(#sk)"/></svg></div>
+<script>{const i=document.querySelector('.intro');let seen=false;try{seen=sessionStorage.getItem('sonndr-intro')}catch(e){}
+if(!seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches){i.hidden=false;try{sessionStorage.setItem('sonndr-intro','1')}catch(e){}
+const end=()=>{if(i.classList.contains('out'))return;i.classList.add('out');setTimeout(()=>i.remove(),750)};
+i.addEventListener('click',end);addEventListener('keydown',end,{once:true});setTimeout(end,3300)}else i.remove()}</script>
+<div class="page">
+
+<main>
+
+  <!-- HOME -->
+  <div class="view" id="v-home">
+    <section class="row">
+      <a class="media vid" href="#menu" tabindex="-1"><video src="assets/matcha.mp4" poster="assets/matcha.jpg" muted loop playsinline preload="metadata" data-lazyplay aria-label="A drink being made at the counter"></video></a>
+      <div class="txt"><p>Menu</p><p class="mute">Coffee, not coffee, snacks and drinks.</p><a href="#menu">See more &rarr;</a></div>
+    </section>
+    <section class="row">
+      <a class="media vid" href="#events" tabindex="-1"><video src="assets/night.mp4" poster="assets/night.jpg" muted loop playsinline preload="metadata" data-lazyplay aria-label="A full room at Sonndr after dark"></video></a>
+      <div class="txt"><p>Events</p><p class="mute" id="home-next">Upcoming and past happenings.</p><a href="#events">See more &rarr;</a></div>
+    </section>
+    <section class="row">
+      <a class="media vid" href="#work-with-us" tabindex="-1"><video src="assets/dji.mp4" poster="assets/dji.jpg" muted loop playsinline preload="metadata" data-lazyplay aria-label="Moving through Sonndr Cafe"></video></a>
+      <div class="txt"><p>Get Involved</p><p class="mute">Partnerships, collaborations and renting the space.</p><a href="#work-with-us">Get in touch &rarr;</a></div>
+    </section>
+  </div>
+
+  <!-- EVENTS -->
+  <div class="view" id="v-events">
+    <div class="sub">
+      <div class="sub-head ev-title"><div class="txt"><p>Events</p><p class="mute">Music, pop-ups and nights in the room. Each one links to its post on Instagram.</p></div></div>
+      <div class="ev" id="ev">
+        <div class="ev-list">
+        <div class="ev-cols ev-head mute"><span>Event</span><span>Date</span><span class="r hide-sm"></span></div>
+        <p class="ev-label mute" id="ev-up-label">Upcoming</p>
+        <ul id="ev-up"></ul>
+        <p class="ev-label mute">Recent</p>
+        <ul id="ev-past"></ul>
+        <a class="ev-more" href="https://www.instagram.com/thesonndr/" target="_blank" rel="noopener">Check our Instagram for past events &rarr;</a>
+        </div>
+        <div class="ev-thumb" aria-hidden="true"><img alt=""></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="view" id="v-menu">
+    <div class="sub">
+      <div class="sub-head ev-title"><div class="txt"><p>Menu</p><p class="mute">Coffee, not coffee, snacks and drinks.</p></div></div>
+      <div class="one">
+        <p class="ev-label mute">At the counter</p>
+        <div class="menu" id="menu"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORIGINS -->
+  <div class="view" id="v-origins">
+    <div class="sub">
+      <div class="sub-head ev-title"><div class="txt"><p>Story</p><p class="mute">Where the name comes from, and who&rsquo;s behind it.</p></div></div>
+      <div class="sub-head">
+        <div class="tall"><img src="assets/origins/storefront.jpg" alt="The Sonndr storefront at 1068 Dundas Street West on a summer day, green sign above the windows, folding chairs on the sidewalk"></div>
+        <div class="story-col">
+        <div class="copy">
+          <p><em>Sonder</em>, noun. The feeling of realising that everyone, including the strangers passing in the street, has a life as complex as your own.</p>
+          <p>Sonndr is the passion project of Rakgwedi, Ashtone and Liam. For years an Americano was their daily ritual. When the chance came to open their own place, the idea was a room where people from all walks of life end up in the same space: held together by coffee, driven by community.</p>
+          <p>Every part of it is considered, from the beans being ground at the counter to the incense that greets you at the door. It took months of trial and error to build, and it&rsquo;s still being shaped by the people who come through.</p>
+        </div>
+          <div class="gtk">
+          <p class="mute">Good to know</p>
+        <ul class="list" id="faq">
+          <li><span>Do you take reservations?</span><span class="mute">No, first come first served</span></li>
+          <li><span>Are dogs welcome?</span><span class="mute">On the patio and at the till</span></li>
+          <li><span>How can I pay?</span><span class="mute">Cash, debit or credit</span></li>
+          <li><span>Alternative milks?</span><span class="mute">Oat, soy and almond</span></li>
+          <li><span>Can I bring outside food?</span><span class="mute">Not inside, please</span></li>
+          <li><span>Can I book the space?</span><a href="#work-with-us">Ask us &rarr;</a></li>
+        </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <div class="view" id="v-shop">
+    <div class="sub">
+      <a class="back" href="#">&larr; Home</a>
+      <div class="sub-head"><div class="txt"><p>Shop</p><p class="mute">Coming soon (!)</p></div></div>
+      <div class="sub-head">
+        <p class="mute">On its way</p>
+        <div class="copy"><p>Jerseys, hats, mugs and a few things we haven&rsquo;t shown yet. Follow <a href="https://www.instagram.com/thesonndr/" target="_blank" rel="noopener"><u>@thesonndr</u></a> to hear first.</p></div>
+      </div>
+      <div class="grid">
+        <figure><div class="media"><img src="assets/shop/jersey.jpg" alt="Sonndr futbol jersey"></div><p class="mute">Futbol jersey</p></figure>
+        <figure><div class="media"><img src="assets/shop/hat.jpg" alt="Sonndr hat"></div><p class="mute">Hat</p></figure>
+        <figure><div class="media"><img src="assets/shop/mug.jpg" alt="Sonndr mug"></div><p class="mute">Mug</p></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK WITH US -->
+  <div class="view" id="v-work-with-us">
+    <div class="sub">
+      <div class="sub-head ev-title"><div class="txt"><p>Get Involved</p><p class="mute">Partnerships, collaborations and renting the space.</p></div></div>
+      <div class="one">
+        <div class="copy mute wwu-intro"><p>We&rsquo;ve worked with brands, artists and neighbours on everything from launches to listening sessions. Tell us what you have in mind and we&rsquo;ll get back to you.</p><p>Or email <a href="mailto:hello@sonndr.ca"><u>hello@sonndr.ca</u></a>.</p></div>
+        <div>
+          <form name="work-with-us" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="wwu">
+            <input type="hidden" name="form-name" value="work-with-us">
+            <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <label>What&rsquo;s this about?
+              <select name="type" required>
+                <option value="" disabled selected>Choose one</option>
+                <option>Partnership</option>
+                <option>Collaboration</option>
+                <option>Space rental</option>
+                <option>Wholesale</option>
+                <option>Art on our walls</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <div class="two">
+              <label>Name <input name="name" autocomplete="name" required></label>
+              <label>Email <input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <div class="two">
+              <label><span>Brand or organisation <span class="opt">(optional)</span></span><input name="organisation" autocomplete="organization"></label>
+              <label><span>Date(s) <span class="opt">(optional)</span></span><input name="dates" placeholder="e.g. a Saturday in March"></label>
+            </div>
+            <label>Tell us about it <textarea name="message" required></textarea></label>
+            <button class="send" type="submit">Send</button>
+          </form>
+          <p class="sent" id="sent" hidden>Thanks, it&rsquo;s with us. We&rsquo;ll be in touch at the email you gave.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<aside>
+  <div class="name"><a class="mark" href="#" aria-label="Sonndr Cafe home"><i class="l w-let"></i><i class="l w-cup"></i></a><span class="clock" aria-hidden="true"></span></div>
+  <p class="nav"><a href="#menu">Menu</a><br><a href="#events">Events</a><br><a href="#origins">Story</a><br><a href="#work-with-us">Get Involved</a><br><a href="#shop">Shop</a></p>
+  <div class="gap"></div>
+  <p id="site-address"><a href="https://maps.google.com/?q=1068+Dundas+St+W,+Toronto" target="_blank" rel="noopener">1068 Dundas Street West</a><br>Toronto</p>
+  <div class="gap"></div>
+  <p id="site-hours">Sun to Wed &bull; 8am to 5pm<br>Thu to Sat &bull; 8am to 10pm</p>
+  <div class="gap"></div>
+  <p id="site-contact"><a href="mailto:hello@sonndr.ca">hello@sonndr.ca</a><br><a href="https://www.instagram.com/thesonndr/" target="_blank" rel="noopener">Instagram &rarr;</a><br><a href="https://soundcloud.com/sonndrradio" target="_blank" rel="noopener">Radio &rarr;</a></p>
+  <div class="base"><a class="guy" href="#" aria-label="Sonndr Cafe home"><span class="fig on" data-v="guy" role="img" aria-label="Ink drawing of a figure in a beanie reading the Sonndr Cafe paper, coffee in hand"><i class="l body"></i><span class="paper"><i class="l sheet"></i><i class="l ink"></i></span><svg viewBox="0 0 700 1388" aria-hidden="true"><g class="w"><path class="h" d="M190 596c-7-9 6-16 0-25s7-16 0-25"/><path class="s" d="M190 596c-7-9 6-16 0-25s7-16 0-25"/></g><g class="w"><path class="h" d="M208 598c7-9-6-16 0-25s-7-16 0-25"/><path class="s" d="M208 598c7-9-6-16 0-25s-7-16 0-25"/></g></svg></span><span class="fig duo" data-v="duo" role="img" aria-label="Ink drawing of two people in Sonndr jackets, one with a coffee, one reading the Sonndr Cafe paper"><i class="l duo-ink"></i></span><span class="fig word" data-v="word" role="img" aria-label="Sonndr wordmark with a coffee cup"><i class="l w-let"></i><i class="l w-cup"></i></span></a><button class="film" type="button" aria-label="Play The Corner, a short film about Sonndr Cafe"><video data-src="assets/film/the-corner-loop.mp4" muted loop playsinline preload="none"></video></button></div>
+  <script>{const g=document.querySelector('.guy'),f=[...g.querySelectorAll('.fig:not(.word)')],p=f[Math.floor(Math.random()*f.length)];f.forEach(x=>x.classList.toggle('on',x===p));g.dataset.v=p.dataset.v}</script>
+  <div class="foot"><div class="swatches" role="radiogroup" aria-label="Site colours"></div></div>
+</aside>
+
+<div class="film-modal" role="dialog" aria-modal="true" aria-label="The Corner" hidden>
+  <button class="film-close" type="button">Close</button>
+  <video src="assets/film/the-corner.mp4" poster="assets/film/the-corner.jpg" controls playsinline preload="none"></video>
+</div>
+
+</div>
+
+<script>
+{
+  /* palette dots: paper plus three poster colours */
+  const root=document.documentElement,box=document.querySelector('.swatches');
+  const P=[['paper','Paper','#e9eae1','#161816'],['green','Green','#1f807f','#efe9dd'],['blue','Blue','#33679a','#93e2a8'],['maroon','Maroon','#8a3442','#cfa3ef']];
+  const set=t=>{if(t==='paper')delete root.dataset.theme;else root.dataset.theme=t;box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.t===t))};
+  P.forEach(([k,name,bg,dot])=>{const b=document.createElement('button');b.type='button';b.dataset.t=k;b.setAttribute('role','radio');b.setAttribute('aria-label',name);b.title=name;b.style.setProperty('--d',bg);b.style.setProperty('--d2',dot);b.onclick=()=>set(k);box.appendChild(b)});
+  /* a random palette on every load; the dots switch it for the visit */
+  set(root.dataset.theme||'paper');
+  /* clicking empty space (not text, links, buttons, fields or media) shifts to another palette at random */
+  const onText=(x,y)=>{let n=null;if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);n=c&&c.offsetNode}else if(document.caretRangeFromPoint){const c=document.caretRangeFromPoint(x,y);n=c&&c.startContainer}
+    if(!n||n.nodeType!==3||!n.textContent.trim())return false;const r=document.createRange();r.selectNodeContents(n);return[...r.getClientRects()].some(b=>x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom)};
+  document.addEventListener('click',e=>{
+    if(e.target.closest('.film,.film-modal'))return;
+    const hit=e.target.closest('a,button,input,select,textarea,label,video,img,form,.media');
+    if(e.button!==0||(hit&&!(hit.matches('a.guy')&&!e.target.closest('.fig'))))return;
+    if(String(getSelection()).length||onText(e.clientX,e.clientY))return;
+    const cur=root.dataset.theme||'paper',opts=P.map(p=>p[0]).filter(k=>k!==cur);set(opts[Math.floor(Math.random()*opts.length)]);
+  });
+  /* 12-hour clock, Toronto time, ticking each second */
+  const ck=document.querySelector('.clock'),fmt=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true,timeZone:'America/Toronto'});
+  const tick=()=>{ck.textContent=fmt.formatToParts(new Date()).filter(x=>x.type!=='dayPeriod').map(x=>x.value).join('').trim();setTimeout(tick,1000-Date.now()%1000)};
+  tick();
+}
+
+/* ---- events: edited in content/events.json (Pages CMS). The site shows the upcoming one and the 5 newest past ones. ---- */
+{
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const url=s=>/^(https?:|assets\/|\/)/.test(s||'')?s:'#';
+  const ev=document.getElementById('ev'),thumb=ev.querySelector('.ev-thumb'),timg=thumb.querySelector('img');
+  const row=e=>`<li><a href="${esc(url(e.link))}" target="_blank" rel="noopener" data-thumb="${esc(url(e.thumb))}">
+      <span class="tn">${e.thumb?`<img src="${esc(url(e.thumb))}" alt="" loading="lazy">`:''}</span>
+      <span class="ev-cols"><span class="t">${esc(e.title)}</span><span>${esc(e.date)}</span><span class="r hide-sm" title="Open on Instagram">&nearr;</span></span></a></li>`;
+  const render=d=>{
+    const up=d.upcoming&&d.upcoming.title?d.upcoming:null;
+    document.getElementById('ev-up').innerHTML=up?row(up):'<li class="empty mute">Nothing announced yet. Watch Instagram.</li>';
+    document.getElementById('ev-past').innerHTML=(d.past||[]).slice(0,5).map(row).join('');
+    (d.past||[]).slice(0,5).concat(up?[up]:[]).forEach(e=>{if(e.thumb){const i=new Image();i.src=url(e.thumb)}});
+  };
+  fetch('content/events.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(()=>render({}));
+
+  const clear=()=>{ev.classList.remove('dim');thumb.classList.remove('on');ev.querySelectorAll('a.on').forEach(a=>a.classList.remove('on'))};
+  ev.addEventListener('mouseover',e=>{
+    const a=e.target.closest('li a');if(!a)return;
+    ev.querySelectorAll('a.on').forEach(x=>x!==a&&x.classList.remove('on'));
+    a.classList.add('on');ev.classList.add('dim');
+    const src=a.dataset.thumb;if(src&&src!=='#'){if(timg.getAttribute('src')!==src)timg.src=src;thumb.classList.add('on')}else thumb.classList.remove('on');
+  });
+  ev.addEventListener('mouseout',e=>{const a=e.target.closest('li a');if(a&&!a.contains(e.relatedTarget))clear()});
+  /* thumbnail sits to the right of the list, level with the hovered row */
+  const place=a=>{
+    const r=ev.getBoundingClientRect(),lr=ev.querySelector('.ev-list').getBoundingClientRect(),ar=a.getBoundingClientRect(),h=thumb.offsetHeight;
+    const x=lr.right-r.left+24;
+    let y=ar.top-r.top+ar.height/2-h/2;
+    y=Math.max(0,Math.min(y,r.height-h));
+    thumb.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  };
+  /* with a mouse, the thumbnail follows the cursor */
+  ev.addEventListener('mousemove',e=>{
+    const r=ev.getBoundingClientRect(),w=thumb.offsetWidth,h=thumb.offsetHeight;
+    let x=e.clientX-r.left+24,y=e.clientY-r.top-h*.6;
+    if(x+w>r.width)x=e.clientX-r.left-w-24;
+    thumb.style.transform=`translate(${Math.round(x)}px,${Math.round(Math.max(y,-h*.4))}px)`;
+  });
+  ev.addEventListener('focusin',e=>{const a=e.target.closest('li a');if(a){a.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}));place(a)}});
+  ev.addEventListener('focusout',clear);
+}
+
+/* ---- café info (address, hours, contact) and Good to know: edited in content/site.json (Pages CMS).
+   The HTML above already holds the same text, so the page reads correctly before this loads or if it fails. ---- */
+{
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const url=s=>/^(https?:|mailto:|#)/.test(s||'')?s:'#';
+  const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+  fetch('content/site.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+    const $=id=>document.getElementById(id);
+    if(d.address&&d.address.street)$('site-address').innerHTML=`<a href="${esc(url(d.address.map))}"${ext(d.address.map)}>${esc(d.address.street)}</a><br>${esc(d.address.city)}`;
+    if((d.hours||[]).length)$('site-hours').innerHTML=d.hours.map(h=>`${esc(h.days)} &bull; ${esc(h.time)}`).join('<br>');
+    const c=[];
+    if(d.email)c.push(`<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>`);
+    (d.links||[]).forEach(l=>{if(l.label&&l.url)c.push(`<a href="${esc(url(l.url))}"${ext(l.url)}>${esc(l.label)} &rarr;</a>`)});
+    if(c.length)$('site-contact').innerHTML=c.join('<br>');
+    if((d.faq||[]).length)$('faq').innerHTML=d.faq.map(f=>`<li><span>${esc(f.question)}</span>${f.link?`<a href="${esc(url(f.link))}"${ext(f.link)}>${esc(f.answer)} &rarr;</a>`:`<span class="mute">${esc(f.answer)}</span>`}</li>`).join('');
+  }).catch(()=>{});
+}
+
+/* ---- menu: edited in content/menu.json (Pages CMS) ---- */
+{
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const el=document.getElementById('menu');
+  const render=d=>{
+    const secs=(d.sections||[]);
+    const any=secs.some(s=>(s.items||[]).length);
+    el.innerHTML=(any?secs.filter(s=>(s.items||[]).length).map(s=>`<h2>${esc(s.name)}</h2><ul class="list">${s.items.map(i=>`<li class="item"><span>${esc(i.name)}${i.desc?`<small>${esc(i.desc)}</small>`:''}</span><span>${esc(i.price)}</span></li>`).join('')}</ul>`).join('')
+      :`<ul class="list">${(secs.length?secs:[{name:'Coffee'},{name:'Not coffee'},{name:'Pastries'}]).map(s=>`<li><span>${esc(s.name)}</span><span class="mute">Coming soon</span></li>`).join('')}</ul>`)
+      +(d.note?`<p class="mute" style="margin-top:14px;max-width:46ch;line-height:1.35">${esc(d.note)}</p>`:'');
+  };
+  fetch('content/menu.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(()=>render({}));
+}
+
+/* ---- work with us: posts to Netlify Forms when hosted there; otherwise opens an email ---- */
+{
+  const f=document.getElementById('wwu'),ok=document.getElementById('sent');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const data=new FormData(f);
+    const done=()=>{f.hidden=true;ok.hidden=false};
+    const mail=()=>{
+      const body=['name','email','organisation','dates','message'].map(k=>`${k[0].toUpperCase()+k.slice(1)}: ${data.get(k)||''}`).join('\n');
+      location.href=`mailto:hello@sonndr.ca?subject=${encodeURIComponent((data.get('type')||'Enquiry')+' — '+(data.get('name')||''))}&body=${encodeURIComponent(body)}`;
+    };
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()})
+      .then(r=>{if(r.ok)done();else mail()}).catch(mail);
+  });
+}
+
+/* ---- routing + video ---- */
+{
+  const views=['events','menu','origins','shop','work-with-us'];
+  const vids=[...document.querySelectorAll('video[data-lazyplay]')];
+  const play=v=>{const p=v.play();p&&p.catch&&p.catch(()=>{})};
+  let vo=null;
+  if('IntersectionObserver' in window){
+    vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play(e.target):e.target.pause()),{threshold:.2});
+    vids.forEach(v=>vo.observe(v));
+  }
+  const show=()=>{
+    const h=location.hash.slice(1);
+    const id=views.includes(h)?h:'home';
+    document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='v-'+id));
+    vids.forEach(v=>{if(!v.closest('.view.on'))v.pause();else if(!vo)play(v)});
+    window.scrollTo(0,0);
+  };
+  addEventListener('hashchange',show);
+  show();
+}
+
+/* ---- film in the side column: click to open ---- */
+{
+  const card=document.querySelector('.film'),modal=document.querySelector('.film-modal'),big=modal.querySelector('video'),loop=card.querySelector('video');
+  /* load the loop only where the card shows (not on phones) */
+  const wide=matchMedia('(min-width:821px)'),load=()=>{if(wide.matches&&!loop.src){loop.poster='assets/film/the-corner.jpg';loop.src=loop.dataset.src;loop.play().catch(()=>{})}};
+  load();wide.addEventListener('change',load);
+  const open=()=>{modal.hidden=false;requestAnimationFrame(()=>modal.classList.add('on'));loop.pause();big.currentTime=0;big.muted=false;big.play().catch(()=>{});modal.querySelector('.film-close').focus({preventScroll:true});document.documentElement.style.overflow='hidden'};
+  const close=()=>{modal.classList.remove('on');big.pause();loop.play().catch(()=>{});document.documentElement.style.overflow='';setTimeout(()=>{if(!modal.classList.contains('on'))modal.hidden=true},230);card.focus({preventScroll:true})};
+  /* drag: past a few pixels of movement the card lifts off and follows the pointer; a click without movement opens the film */
+  let drag=null,moved=false;
+  const clamp=(x,y)=>[Math.min(Math.max(x,8),innerWidth-card.offsetWidth-8),Math.min(Math.max(y,8),innerHeight-card.offsetHeight-8)];
+  card.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=card.getBoundingClientRect();drag={sx:e.clientX,sy:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width,live:false};moved=false;card.setPointerCapture(e.pointerId)});
+  card.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    if(!drag.live){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<5)return;drag.live=true;moved=true;card.style.width=drag.w+'px';card.classList.add('free','drag')}
+    const [x,y]=clamp(e.clientX-drag.dx,e.clientY-drag.dy);card.style.left=x+'px';card.style.top=y+'px';
+  });
+  const drop=()=>{if(!drag)return;drag=null;card.classList.remove('drag')};
+  card.addEventListener('pointerup',drop);card.addEventListener('pointercancel',drop);
+  addEventListener('resize',()=>{if(!card.classList.contains('free'))return;const [x,y]=clamp(parseFloat(card.style.left),parseFloat(card.style.top));card.style.left=x+'px';card.style.top=y+'px'});
+  card.addEventListener('click',e=>{if(moved){moved=false;e.preventDefault();return}open()});
+  modal.querySelector('.film-close').addEventListener('click',close);
+  modal.addEventListener('click',e=>{if(e.target===modal)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))close()});
+  big.addEventListener('ended',close);
+}
+</script>
+</body>
+</html>

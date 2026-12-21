@@ -1,0 +1,90 @@
+# Pages CMS config (https://pagescms.org): lets the Sonndr team edit the site from a browser.
+# Each entry below is one screen in Pages CMS. Saving there commits the JSON file to the repo,
+# and the host redeploys the site.
+media:
+  input: assets/events
+  output: assets/events
+  extensions: [jpg, jpeg, png, webp]
+content:
+  - name: events
+    label: Events
+    type: file
+    path: content/events.json
+    format: json
+    fields:
+      - name: upcoming
+        label: Upcoming event (leave the title empty to hide it)
+        type: object
+        fields:
+          - { name: title, label: 'Title', type: string }
+          - { name: date, label: 'Date (written how it should read, e.g. "Dec 8 – Christmas Eve")', type: string }
+          - { name: link, label: 'Instagram post link', type: string }
+          - { name: thumb, label: 'Thumbnail (portrait 4:5, about 800×1000)', type: image }
+      - name: past
+        label: Past events (newest first; the site shows the top 5)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 'Title', type: string }
+          - { name: date, label: 'Date', type: string }
+          - { name: link, label: 'Instagram post link', type: string }
+          - { name: thumb, label: 'Thumbnail (portrait 4:5, about 800×1000)', type: image }
+
+  - name: menu
+    label: Menu
+    type: file
+    path: content/menu.json
+    format: json
+    fields:
+      - { name: note, label: 'Note under the menu', type: text }
+      - name: sections
+        label: Sections (a section with no items is hidden)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 'Section name', type: string }
+          - name: items
+            label: Items
+            type: object
+            list: true
+            fields:
+              - { name: name, label: 'Item', type: string }
+              - { name: desc, label: 'Description (optional)', type: string }
+              - { name: price, label: 'Price (e.g. "$5.45" or "$14 / $70")', type: string }
+
+  - name: site
+    label: Café info and Good to know
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - { name: street, label: 'Street', type: string }
+          - { name: city, label: 'City', type: string }
+          - { name: map, label: 'Map link', type: string }
+      - name: hours
+        label: Hours (one line each)
+        type: object
+        list: true
+        fields:
+          - { name: days, label: 'Days (e.g. "Sun to Wed")', type: string }
+          - { name: time, label: 'Time (e.g. "8am to 5pm")', type: string }
+      - { name: email, label: 'Email', type: string }
+      - name: links
+        label: Links under the email
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 'Label', type: string }
+          - { name: url, label: 'Link', type: string }
+      - name: faq
+        label: Good to know (Story page)
+        type: object
+        list: true
+        fields:
+          - { name: question, label: 'Question', type: string }
+          - { name: answer, label: 'Answer', type: string }
+          - { name: link, label: 'Link (optional; makes the answer a link)', type: string }
