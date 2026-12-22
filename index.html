@@ -77,7 +77,7 @@ aside .foot{margin-top:auto;display:flex;align-items:baseline;gap:14px;flex-wrap
 /* home rows */
 .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--pad);border-top:1px solid var(--line);padding:10px 0 var(--pad)}
 .row .media{aspect-ratio:4/5;background:var(--ph);overflow:hidden;display:block}
-.row .txt{display:flex;flex-direction:column;gap:2px;padding-top:6px;font-size:16px}
+.row .txt{display:flex;flex-direction:column;gap:2px;padding-top:0;font-size:16px}
 .row .txt a{margin-top:2px}
 
 /* sub pages */
@@ -259,10 +259,11 @@ aside .film{touch-action:none;cursor:grab}
 aside .film.free{position:fixed;margin:0;z-index:55}
 aside .film.drag{cursor:grabbing;transform:scale(1.04) rotate(-1.5deg);box-shadow:0 14px 34px rgba(0,0,0,.22);transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms ease}
 aside .film.free:not(.drag){box-shadow:0 4px 14px rgba(0,0,0,.12)}
-/* home: no rules between sections, more air instead */
-.row{border-top:0;padding:0}
+/* home: divider line above each section with breathing room; first row's video + title align with "Menu" in the nav */
+#v-home{padding-top:55px}
+.row{border-top:0;padding:16px 0 0}
 .row+.row{margin-top:56px}
-@media(max-width:820px){.row+.row{margin-top:44px}}
+@media(max-width:820px){#v-home{padding-top:0}.row{padding:0}.row+.row{margin-top:72px}}
 /* phones: the palette dots move from the top block to the very bottom of the page */
 @media(max-width:820px){
   .page{position:relative}
